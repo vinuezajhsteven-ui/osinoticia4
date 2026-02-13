@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Para mi osita hermosa ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    font-family: 'Comic Sans MS', cursive;
+    background: linear-gradient(to bottom, #ffd6eb, #ffeef7);
+    overflow: hidden;
+}
+
+h1 {
+    margin-top: 120px;
+    color: #ff3399;
+    font-size: 34px;
+}
+
+button {
+    padding: 22px 50px;
+    font-size: 24px;
+    margin: 20px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#si {
+    background-color: #ff4da6;
+    color: white;
+}
+
+#si:hover {
+    transform: scale(1.15);
+}
+
+#no {
+    background-color: #888;
+    color: white;
+    position: absolute;
+}
+
+#mensajeExtra {
+    margin-top: 30px;
+    font-size: 22px;
+    color: #cc0066;
+    height: 40px;
+}
+
+.corazon {
+    position: absolute;
+    font-size: 24px;
+    animation: flotar 6s linear infinite;
+}
+
+@keyframes flotar {
+    0% {
+        transform: translateY(100vh);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+
+.mensajeFinal {
+    margin-top: 120px;
+    padding: 20px;
+    color: #ff3399;
+    font-size: 30px;
+}
+
+.psdt {
+    margin-top: 25px;
+    font-size: 16px;
+    color: #b30059;
+}
+</style>
+</head>
+
+<body>
+
+<h1>¿Quieres ser mi Valentín, osita hermosa? 🐻💕</h1>
+
+<div>
+    <button id="si" onclick="aceptar()">SÍ 💖</button>
+    <button id="no" onmouseover="mover()">NO 😢</button>
+</div>
+
+<div id="mensajeExtra"></div>
+
+<script>
+
+let mensajes = [
+"No osita? 🥺",
+"No me parece divertido? 😢",
+"Yaaaaaa jajaja oso malo 😂",
+"Tapir triste :( 🐻",
+"Jajaja es por mi color verdad? 🤔",
+"Entonces es porque no me baño 😳",
+"Es porque no sé escribir???? 😭",
+"Es por mi tamaño cierto? Jajaja 🐻",
+"Ya osito no es divertido solo pon sí 😅",
+"Ya pausaste sí?? 👀",
+"Que osi esperas 😌"
+];
+
+let indice = 0;
+
+function aceptar() {
+    document.body.innerHTML = `
+    <div class="mensajeFinal">
+    Gracias por aceptar osita hermosa 💕<br><br>
+    eres la más bonita y la más linda niña oso bebé….. gracias 💖<br><br>
+    Ahora eres mi Valentín así no te guste ya dije no hay vuelta atrás 😌<br>
+    mejor dicho mi Osita Valentín 🐻💕
+    
+    <div class="psdt">
+    psdt: no sabia que estas cosas se pedían osito bebé que bueno que me dijiste jijiji espero te haya gustado amor 💕
+    </div>
+    </div>`;
+}
+
+function mover() {
+    let boton = document.getElementById("no");
+    let x = Math.random() * (window.innerWidth - 150);
+    let y = Math.random() * (window.innerHeight - 80);
+    boton.style.left = x + "px";
+    boton.style.top = y + "px";
+
+    document.getElementById("mensajeExtra").innerText = mensajes[indice];
+
+    indice++;
+    if (indice >= mensajes.length) {
+        indice = 0;
+    }
+}
+
+function crearCorazon() {
+    const corazon = document.createElement("div");
+    corazon.classList.add("corazon");
+    corazon.innerHTML = "💖";
+    corazon.style.left = Math.random() * window.innerWidth + "px";
+    corazon.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(corazon);
+
+    setTimeout(() => {
+        corazon.remove();
+    }, 6000);
+}
+
+setInterval(crearCorazon, 300);
+
+</script>
+
+</body>
+</html>
